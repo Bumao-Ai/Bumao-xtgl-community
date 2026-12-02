@@ -116,4 +116,14 @@ Bumao XTGL Community 变更与治理台账 biangeng_zhang.txt
   核对：13 个旧号按脱敏前备份库所带 tag 与现行 tag 指向的 commit 比对；4 个无 tag 的旧号按新旧提交文案逐字比对。
   证据：yj_sha_fix_apply.json（逐件替换数与残留数）、check --strict 实跑结论行。
   验证：BumaoXTGL_Community_v01.py check --strict
+
+2026-12-02 | 0.3 收口发版 | env 路径基修复＋前端 SPDX＋内核 0.3.0＋版本对齐 v0.37
+  性质：核心件改动（xtgl_core.py env 诊断路径基）＋前端许可头补全＋内核包版本解封＋应用内版本更迭。
+  范围：xtgl_core.py、index.html、setup.html、tutorial.html、i18n.js、__init__.py、00_meta/meta.json、README.md、kernel/bumao_core/__init__.py。
+  来源：用户指令
+  L2 记录：xtgl_core.py env 检查改用 engine-cwd 优先路径基，与 rules() 的 layer_path 一致；HTML/JS 首行补 SPDX-License-Identifier。
+  L3 记录：core_baseline.json 经 rebuild_baseline 重建，approved_files 逐件在当日审批册点名授权；内核包 __version__ 0.2.6→0.3.0；应用内版本 0.36→0.37。
+  证据：check --strict 实跑结论行；rebuild_baseline 输出。
+  验证：BumaoXTGL_Community_v01.py check --strict
+
 【本文件结束】
