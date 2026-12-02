@@ -58,10 +58,10 @@ python serve.py            # prints the real local address
 | Check items | 44 | `check --strict` conclusion line (`0/44 gates red` at tag `v0.37`, second run) |
 | Reverse cases | 17 | `10_rac/test_qiangzhi.py`; last run 17 caught / 0 missed |
 | Defect ledger | 0 real closed items | `30_taizhang/chacuo_zhang.txt` holds 3 sanitized sample rows only |
-| Releases | 16 tags, `v0.1` → `v0.37`, 2026-11-08 → 2026-11-09 | `git tag` |
+| Releases | 18 tags, `v0.1` → `v0.37`, 2026-11-08 → 2026-12-02 | `git tag` |
 | Changelog | [CHANGELOG.md](CHANGELOG.md) | — |
 
-`A10` passes when the shipped `30_taizhang/shenpi_jilu.txt` carries a same-day authorized entry; this edition ships nine entries dated 2026-11-09. On a clean clone the **first** run flags `B19`/`B22`, because the check credential (`30_taizhang/check_last.json`) is written at the end of that run; run `check --strict` twice — the second run at tag `v0.37` is `0/44` red. That credential is runtime state, not a committed file; the package documents this two-run procedure.
+`A10` passes when the shipped `30_taizhang/shenpi_jilu.txt` carries a same-day authorized entry; this edition ships 0 entries dated 2026-11-09 plus 2 dated 2026-12-02. On a clean clone the **first** run flags `B19`/`B22`, because the check credential (`30_taizhang/check_last.json`) is written at the end of that run; run `check --strict` twice — the second run at tag `v0.37` is `0/44` red. That credential is runtime state, not a committed file; the package documents this two-run procedure.
 
 ## 中文
 
@@ -74,7 +74,7 @@ python serve.py            # prints the real local address
 ## Roadmap (0.2 — live in the maintainer's edition; not shipped here)
 
 1. **Pre-execution constraint** — state the intent before acting; the kernel rules first. *Replayed on all three live editions on 2026-11-09: no order → reject, expired order → reject, out-of-scope target → reject, compliant order → pass (5/5 cases per edition). The supervisor is not bundled with this repository, so package behaviour stays `off`.*
-2. **Mid-execution supervision** — check while the work runs, not once at the end. *Replayed on 2026-11-09: action-level records (`op_id` / target / result), plus a real mid-sequence halt — an out-of-order change made while the sequence runs interrupts the next action with an `EXTERNAL_DRIFT` evidence bundle (`halt.json` / `diff.txt` / ledger snapshot / `manifest.sha256`), and work resumes only after recover plus a human approval. Bypassing the entry is recorded as post-hoc searchable only, never counted as covered. This round was re-run on the community and minimal live editions; the personal edition keeps its earlier same-day drill evidence and was not re-run.*
+2. **Mid-execution supervision** — check while the work runs, not once at the end. *Replayed on 2026-11-09: action-level records (`op_id` / target / result), plus a real mid-sequence halt — an out-of-order change made while the sequence runs interrupts the next action with an `EXTERNAL_DRIFT` evidence bundle (`halt.json` / `diff.txt` / ledger snapshot / `manifest.sha256`), and work resumes only after recover plus a human approval. Bypassing the entry is recorded as post-hoc searchable only, never counted as covered. That drill round (2026-11-09) re-ran community and minimal; personal kept its earlier same-day drill evidence. On 2026-12-02 the three-end `check --strict` was re-run all green (community 44 / minimal 28 / personal 85), personal included; the 0.2 drill itself was not re-run on 2026-12-02.*
 3. **Post-hoc audit** — link operation, basis, result and exception into one traceable chain. *One command exports the full chain from any `op_id` on all three live editions (2026-11-09); `rule_id` / `run_id` / `error_code` sit on the ticket face.*
 
 Status: **landed in the maintainer's live edition** — all three 0.2 items were replayed on the three live editions on 2026-11-09, including this edition in its live tree. This repository is a desensitized template: the supervisor is not bundled, `BUMO_JIANCHA_MODE` stays `off`, and nothing here claims the items ran inside this package.
@@ -191,15 +191,15 @@ python serve.py            # 打印真实的本地地址
 | 检查项 | 44 | `check --strict` 结论行（`0/44 gates red`，`v0.37` 处第二次运行） |
 | 反向用例 | 17 | `10_rac/test_qiangzhi.py`；最近一次 17 全部捕获 / 0 漏判 |
 | 缺陷台账 | 0 条真实闭环 | `30_taizhang/chacuo_zhang.txt` 仅 3 行脱敏样例 |
-| 发布 | 16 个 tag，`v0.1` → `v0.37`，2026-11-08 → 2026-11-09 | `git tag` |
+| 发布 | 18 个 tag，`v0.1` → `v0.37`，2026-11-08 → 2026-12-02 | `git tag` |
 | 变更记录 | [CHANGELOG.md](CHANGELOG.md) | — |
 
-`A10` 的通过条件是随包 `30_taizhang/shenpi_jilu.txt` 里有当日的授权条目；本版随附 9 条 2026-11-09 条目。干净克隆上的**第一次**运行会带出 `B19`/`B22`，因为检查凭据（`30_taizhang/check_last.json`）是在那次运行末尾写入的；连跑两次 `check --strict` 即可，`v0.37` 处的第二次运行是 `0/44` 红。该凭据是运行时状态，不是提交文件；包内说明已写明这两步流程。
+`A10` 的通过条件是随包 `30_taizhang/shenpi_jilu.txt` 里有当日的授权条目；本版随附 0 条 2026-11-09 条目＋2 条 2026-12-02 条目。干净克隆上的**第一次**运行会带出 `B19`/`B22`，因为检查凭据（`30_taizhang/check_last.json`）是在那次运行末尾写入的；连跑两次 `check --strict` 即可，`v0.37` 处的第二次运行是 `0/44` 红。该凭据是运行时状态，不是提交文件；包内说明已写明这两步流程。
 
 ## Roadmap（0.2 — 维护者活区已落地，本仓不随附）
 
 1. **执行前约束** — 动手前提交意图，由内核先判。*2026-11-09 在维护者活区三端复跑：无单→拒、过期单→拒、出界目标→拒、合规单→放行，每端 5/5 用例全过。随包不附监督执行器，本仓行为保持 `off`。*
-2. **执行中监管** — 过程中持续检查，而不是只在结束时判一次。*2026-11-09 复跑：动作级记录（`op_id`／目标／结果）＋真实的中途越界中断——序列还在跑时有人在单外改动，下一次动作前即以 `EXTERNAL_DRIFT` 中断并生成证据包（`halt.json`／`diff.txt`／账本快照／`manifest.sha256`），恢复须先 recover 再经人工批准 resume 才能继续。绕过入口只记为「仅事后可查」，不计入已覆盖。本轮在 community、minimal 活区复跑；personal 沿用当日早间演练留证，未重跑。*
+2. **执行中监管** — 过程中持续检查，而不是只在结束时判一次。*2026-11-09 复跑：动作级记录（`op_id`／目标／结果）＋真实的中途越界中断——序列还在跑时有人在单外改动，下一次动作前即以 `EXTERNAL_DRIFT` 中断并生成证据包（`halt.json`／`diff.txt`／账本快照／`manifest.sha256`），恢复须先 recover 再经人工批准 resume 才能继续。绕过入口只记为「仅事后可查」，不计入已覆盖。该轮（2026-11-09）在 community、minimal 活区复跑，personal 沿用当日早间演练留证。2026-12-02 三端 `check --strict` 复跑全绿（community 44／minimal 28／personal 85），personal 已纳入当日 check；0.2 演练本身本日未重跑。*
 3. **执行后审计** — 把操作、依据、结果、异常四者关联成一条可追溯链。*任一 `op_id` 一条命令导出完整链路（2026-12-02 三端 check 全绿复跑）；`rule_id`／`run_id`／`error_code` 落在票面。*
 
 状态：**维护者活区已落地** —— 2026-11-09 三项在维护者活区三端复跑（含本端活区）。本仓是脱敏模板，不随附监督执行器，`BUMO_JIANCHA_MODE` 保持 `off`；本节不声称这些在本仓跑过。
