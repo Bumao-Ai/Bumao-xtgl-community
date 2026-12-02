@@ -185,4 +185,12 @@ Bumao XTGL Community 强制/限制类审批册 qiangzhi_shenpi.txt
 用户批准原文：「（原话已脱敏移除）」
 说明：内核以 core v0.2.4（tag 3fdc46f）为唯一源头整包落盘；契约 updated_at 同步 2026-11-09；控制台 logKey() 目录名 任务目录→40_renwu 随本次发布件进包。
 
+【第 23 号】2026-12-02｜0.3 收口发版（env 路径基修复＋前端 SPDX 补全＋内核 0.3.0＋版本对齐 v0.37）
+范围：xtgl_core.py、index.html、setup.html、tutorial.html、i18n.js、__init__.py、00_meta/meta.json、README.md
+改动时间：2026-12-02
+授权来源：用户当日授权（原话脱敏，全文存本机留档，不入公开件）
+签署：无（执行端记录，不代用户签）
+用户批准原文：「授权」
+说明：env 健康检查路径基与规则引擎 layer_path 对齐；HTML/JS 补 SPDX 头；内核包版本 0.2.6→0.3.0（用户解封）；应用内版本 0.36→0.37 与发布 tag v0.37 一格一号对齐。
+
 【本册结束】

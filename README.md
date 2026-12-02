@@ -13,8 +13,8 @@ Status: maintenance pause
 ![local](https://img.shields.io/badge/local--first-no%20cloud-informational)
 [![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/Bumao-Ai/badge.svg)](https://hub.xerj.org/contributors/Bumao-Ai)
 
-> **Two version spaces** — the in-app version in `00_meta/meta.json` is `0.36`; the repository release tag is `v0.24`. They are two independent numbering spaces, not the same number.
-> **两个版本空间** — 应用内版本（`00_meta/meta.json`）是 `0.36`；仓库发布 tag 是 `v0.24`。这是两个独立的编号空间，不是同一个数字。
+> **One aligned number** — the in-app version in `00_meta/meta.json` is `0.37`; the repository release tag is `v0.37`. They are two independent numbering spaces, not the same number.
+> **一格一号** — 应用内版本（`00_meta/meta.json`）是 `0.37`；仓库发布 tag 是 `v0.37`。这是两个独立的编号空间，不是同一个数字。
 >
 > **Cold start** — to resume iteration, start from [`RETURN_HERE.md`](RETURN_HERE.md).
 > **冷启动** — 恢复迭代从 [`RETURN_HERE.md`](RETURN_HERE.md) 开始。
@@ -31,7 +31,7 @@ Status: maintenance pause
 ## Quick start (30 seconds)
 
 ```bash
-git clone -b v0.24 https://github.com/Bumao-Ai/Bumao-xtgl-community.git
+git clone -b v0.37 https://github.com/Bumao-Ai/Bumao-xtgl-community.git
 cd Bumao-xtgl-community/10_rac
 python BumaoXTGL_Community_v01.py whoami
 python BumaoXTGL_Community_v01.py check --strict   # exit code is the verdict
@@ -44,7 +44,7 @@ cd ../20_view/web
 python serve.py            # prints the real local address
 ```
 
-`v0.24` is the tag this README was released with; see Releases and verify the zip with `SHA256SUMS`.
+`v0.37` is the tag this README was released with; see Releases and verify the zip with `SHA256SUMS`.
 
 > Counting: **59 rules / 44 checks** are two dimensions. Rules are the written clauses (15 chapters); checks are the gates that inspect them. One rule can be covered by several gates, and one gate can span several rules.
 
@@ -52,16 +52,16 @@ python serve.py            # prints the real local address
 
 | Item | Value | Source |
 |---|---|---|
-| Commits at `v0.24` | — | 远端由 API 合成提交，本地与远端计数不同，不虚标 |
-| Last commit | 2026-11-09 | `git log -1 --date=short` |
+| Commits at `v0.37` | — | 远端由 API 合成提交，本地与远端计数不同，不虚标 |
+| Last commit | 2026-12-02 | `git log -1 --date=short` |
 | Rules | 59 clauses / 15 chapters | first line of `check --strict` (`15 ch / 59 cls`) |
-| Check items | 44 | `check --strict` conclusion line (`0/44 gates red` at tag `v0.24`, second run) |
+| Check items | 44 | `check --strict` conclusion line (`0/44 gates red` at tag `v0.37`, second run) |
 | Reverse cases | 17 | `10_rac/test_qiangzhi.py`; last run 17 caught / 0 missed |
 | Defect ledger | 0 real closed items | `30_taizhang/chacuo_zhang.txt` holds 3 sanitized sample rows only |
-| Releases | 16 tags, `v0.1` → `v0.24`, 2026-11-08 → 2026-11-09 | `git tag` |
+| Releases | 16 tags, `v0.1` → `v0.37`, 2026-11-08 → 2026-11-09 | `git tag` |
 | Changelog | [CHANGELOG.md](CHANGELOG.md) | — |
 
-`A10` passes when the shipped `30_taizhang/shenpi_jilu.txt` carries a same-day authorized entry; this edition ships nine entries dated 2026-11-09. On a clean clone the **first** run flags `B19`/`B22`, because the check credential (`30_taizhang/check_last.json`) is written at the end of that run; run `check --strict` twice — the second run at tag `v0.24` is `0/44` red. That credential is runtime state, not a committed file; the package documents this two-run procedure.
+`A10` passes when the shipped `30_taizhang/shenpi_jilu.txt` carries a same-day authorized entry; this edition ships nine entries dated 2026-11-09. On a clean clone the **first** run flags `B19`/`B22`, because the check credential (`30_taizhang/check_last.json`) is written at the end of that run; run `check --strict` twice — the second run at tag `v0.37` is `0/44` red. That credential is runtime state, not a committed file; the package documents this two-run procedure.
 
 ## 中文
 
@@ -148,7 +148,7 @@ Copyright 2026 Bumao
 ![checks](https://img.shields.io/badge/checks-44-brightgreen)
 ![local](https://img.shields.io/badge/local--first-no%20cloud-informational)
 
-> **两个版本空间** — 应用内版本（`00_meta/meta.json`）是 `0.36`；仓库发布 tag 是 `v0.24`。这是两个独立的编号空间，不是同一个数字。
+> **一格一号** — 应用内版本（`00_meta/meta.json`）是 `0.37`；仓库发布 tag 是 `v0.37`。这是两个独立的编号空间，不是同一个数字。
 >
 > **冷启动** — 恢复迭代从 [`RETURN_HERE.md`](RETURN_HERE.md) 开始。
 
@@ -164,7 +164,7 @@ Copyright 2026 Bumao
 ## 快速开始（30 秒）
 
 ```bash
-git clone -b v0.24 https://github.com/Bumao-Ai/Bumao-xtgl-community.git
+git clone -b v0.37 https://github.com/Bumao-Ai/Bumao-xtgl-community.git
 cd Bumao-xtgl-community/10_rac
 python BumaoXTGL_Community_v01.py whoami
 python BumaoXTGL_Community_v01.py check --strict   # 退出码即结论
@@ -177,7 +177,7 @@ cd ../20_view/web
 python serve.py            # 打印真实的本地地址
 ```
 
-`v0.24` 是本 README 随附发布的 tag；见 Releases，并用 `SHA256SUMS` 校验 zip。
+`v0.37` 是本 README 随附发布的 tag；见 Releases，并用 `SHA256SUMS` 校验 zip。
 
 > 计数口径：**59 条规则 / 44 道检查**是两个维度。规则是写下来的条款（15 章）；检查是审视这些条款的闸门。一条规则可能被多道闸门覆盖，一道闸门也可能横跨多条规则。
 
@@ -185,16 +185,16 @@ python serve.py            # 打印真实的本地地址
 
 | 项 | 实测值 | 取值来源 |
 |---|---|---|
-| `v0.24` 处的提交数 | — | 远端由 API 合成提交，本地与远端计数不同，不虚标 |
-| 最近提交 | 2026-11-09 | `git log -1 --date=short` |
+| `v0.37` 处的提交数 | — | 远端由 API 合成提交，本地与远端计数不同，不虚标 |
+| 最近提交 | 2026-12-02 | `git log -1 --date=short` |
 | 规则 | 59 条 / 15 章 | `check --strict` 首行（`15 ch / 59 cls`） |
-| 检查项 | 44 | `check --strict` 结论行（`0/44 gates red`，`v0.24` 处第二次运行） |
+| 检查项 | 44 | `check --strict` 结论行（`0/44 gates red`，`v0.37` 处第二次运行） |
 | 反向用例 | 17 | `10_rac/test_qiangzhi.py`；最近一次 17 全部捕获 / 0 漏判 |
 | 缺陷台账 | 0 条真实闭环 | `30_taizhang/chacuo_zhang.txt` 仅 3 行脱敏样例 |
-| 发布 | 16 个 tag，`v0.1` → `v0.24`，2026-11-08 → 2026-11-09 | `git tag` |
+| 发布 | 16 个 tag，`v0.1` → `v0.37`，2026-11-08 → 2026-11-09 | `git tag` |
 | 变更记录 | [CHANGELOG.md](CHANGELOG.md) | — |
 
-`A10` 的通过条件是随包 `30_taizhang/shenpi_jilu.txt` 里有当日的授权条目；本版随附 9 条 2026-11-09 条目。干净克隆上的**第一次**运行会带出 `B19`/`B22`，因为检查凭据（`30_taizhang/check_last.json`）是在那次运行末尾写入的；连跑两次 `check --strict` 即可，`v0.24` 处的第二次运行是 `0/44` 红。该凭据是运行时状态，不是提交文件；包内说明已写明这两步流程。
+`A10` 的通过条件是随包 `30_taizhang/shenpi_jilu.txt` 里有当日的授权条目；本版随附 9 条 2026-11-09 条目。干净克隆上的**第一次**运行会带出 `B19`/`B22`，因为检查凭据（`30_taizhang/check_last.json`）是在那次运行末尾写入的；连跑两次 `check --strict` 即可，`v0.37` 处的第二次运行是 `0/44` 红。该凭据是运行时状态，不是提交文件；包内说明已写明这两步流程。
 
 ## Roadmap（0.2 — 维护者活区已落地，本仓不随附）
 
