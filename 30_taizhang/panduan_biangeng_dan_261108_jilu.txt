@@ -3,7 +3,7 @@ B16 判据变更单
 变更编号：PD-B16-20261108
 日期：2026-11-08
 批复来源：用户授权口径（2026-11-08，由助理转达）
-变更位置：HX/community/10_rac/qiangzhi.py —— gate_b16，新增 _first_entry、_b16_bad
+变更位置：ROOT/community/10_rac/qiangzhi.py —— gate_b16，新增 _first_entry、_b16_bad
 涉及判据：B16【强制11.1】每次改动必须留痕
 
 变更前：
@@ -25,7 +25,7 @@ B16 判据变更单
   只影响 old_sha == "" 的新增件；old_sha 非空的件不受影响。
   影响面已由反向用例 ① 实测：老件即使造一条四要素齐的登记，仍判红。
 
-本次入库登记（登记文件 HX/community/30_taizhang/shouci_ruku_dengji.txt）：
+本次入库登记（登记文件 ROOT/community/30_taizhang/shouci_ruku_dengji.txt）：
   1) kernel/bumao_core/portability_probe.py
      创建时间 2026-11-07 22:25:41
      首版 sha256 c49b71583b7dc84862617908f32f1dbad84104fe983f7ed5eb1ccfa0bdfcbc46
@@ -49,6 +49,6 @@ B16 判据变更单
 验证：
   10_rac/test_qiangzhi.py → ALL PASS（14 条反向用例 + 1 条放行对照）
   BumaoXTGL_Community_v01.py check --strict → 见 30_taizhang/check_last.json
-台账：HX/personal/30_taizhang/quexian_taizhang.txt（qcheck 可检索，本条在册）
+台账：ROOT/personal/30_taizhang/quexian_taizhang.txt（qcheck 可检索，本条在册）
 ============================================================
 【本单结束】

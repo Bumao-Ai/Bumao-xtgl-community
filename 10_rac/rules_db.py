@@ -23,11 +23,11 @@
 import os, io, re, sys, json, hashlib, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-HX = os.path.dirname(HERE)
+ROOT = os.path.dirname(HERE)
 ZH = os.path.join(HERE, "zhunze")
-META = os.path.join(HX, "00_meta", "meta.json")
-VIEW = os.path.join(HX, "20_view")
-LEDGER_DIR = os.path.join(HX, "30_taizhang")
+META = os.path.join(ROOT, "00_meta", "meta.json")
+VIEW = os.path.join(ROOT, "20_view")
+LEDGER_DIR = os.path.join(ROOT, "30_taizhang")
 DB = os.path.join(HERE, "rules.json")
 
 REF = re.compile(r"(?:按|见|依|据|照|走|见第)\s*(\d{1,2}\.\d{1,2}(?:\.\d{1,2}){0,2})")
