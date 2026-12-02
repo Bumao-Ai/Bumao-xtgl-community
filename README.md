@@ -13,8 +13,8 @@ Status: maintenance pause
 ![local](https://img.shields.io/badge/local--first-no%20cloud-informational)
 [![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/Bumao-Ai/badge.svg)](https://hub.xerj.org/contributors/Bumao-Ai)
 
-> **One aligned number** — the in-app version in `00_meta/meta.json` is `0.37`; the repository release tag is `v0.37`. They are two independent numbering spaces, not the same number.
-> **一格一号** — 应用内版本（`00_meta/meta.json`）是 `0.37`；仓库发布 tag 是 `v0.37`。这是两个独立的编号空间，不是同一个数字。
+> **One aligned number** — the in-app version in `00_meta/meta.json` is `0.37`; the repository release tag is `v0.37`. Since the 2026-11-14 ruling they are aligned to one number: the tag is the in-app version with a `v` prefix.
+> **一格一号** — 应用内版本（`00_meta/meta.json`）是 `0.37`；仓库发布 tag 是 `v0.37`。自 2026-11-14 裁定后二者对齐为同一号：tag 即应用内版本加 `v` 前缀。
 >
 > **Cold start** — to resume iteration, start from [`RETURN_HERE.md`](RETURN_HERE.md).
 > **冷启动** — 恢复迭代从 [`RETURN_HERE.md`](RETURN_HERE.md) 开始。
@@ -148,7 +148,7 @@ Copyright 2026 Bumao
 ![checks](https://img.shields.io/badge/checks-44-brightgreen)
 ![local](https://img.shields.io/badge/local--first-no%20cloud-informational)
 
-> **一格一号** — 应用内版本（`00_meta/meta.json`）是 `0.37`；仓库发布 tag 是 `v0.37`。这是两个独立的编号空间，不是同一个数字。
+> **一格一号** — 应用内版本（`00_meta/meta.json`）是 `0.37`；仓库发布 tag 是 `v0.37`。自 2026-11-14 裁定后二者对齐为同一号：tag 即应用内版本加 `v` 前缀。
 >
 > **冷启动** — 恢复迭代从 [`RETURN_HERE.md`](RETURN_HERE.md) 开始。
 
