@@ -30,18 +30,18 @@ import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-HX = os.path.dirname(HERE)
-KCORE = os.path.join(HX, "kernel", "bumao_core")
+ROOT = os.path.dirname(HERE)
+KCORE = os.path.join(ROOT, "kernel", "bumao_core")
 TODAY = time.strftime("%Y-%m-%d", time.localtime())
 
 
 def _copy_product(dst):
-    shutil.copytree(HX, os.path.join(dst, "community"),
+    shutil.copytree(ROOT, os.path.join(dst, "community"),
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     # 内核随仓内嵌，已由 copytree 一并复制到 community/kernel/bumao_core。
     for fn in ("LICENSE", "NOTICE", "TRADEMARK.md", "CONTRIBUTING.md",
                "README.md", "DCO", "README-HX.txt"):
-        src = os.path.join(HX, fn)
+        src = os.path.join(ROOT, fn)
         if os.path.isfile(src):
             shutil.copy2(src, os.path.join(dst, fn))
     # 副本里的核心件带着只读锁（z11 的 attrib +R），夹具要能破坏判据，先只对副本解锁。

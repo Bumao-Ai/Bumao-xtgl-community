@@ -22,9 +22,9 @@ No check is removed. Each gate is registered via core.register(gid, fn, label).
 import os, sys, re, json, io
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-HX = os.path.dirname(HERE)  # HX/community/
-VIEW_DIR = os.path.join(HX, "20_view")
-LEDGER_DIR = os.path.join(HX, "30_taizhang")
+ROOT = os.path.dirname(HERE)  # ROOT/community/
+VIEW_DIR = os.path.join(ROOT, "20_view")
+LEDGER_DIR = os.path.join(ROOT, "30_taizhang")
 
 # Insert kernel path for bumao_core import（内核已内嵌：本仓根目录 kernel/bumao_core）
 _kernel_dir = os.path.abspath(os.path.join(HERE, "..", "kernel", "bumao_core"))
@@ -38,10 +38,10 @@ import render as RN
 import qiangzhi as Q
 import pprint
 
-META = os.path.join(HX, "00_meta", "meta.json")
-PII_WORDS = os.path.join(HX, "00_meta", "pii_words.json")
-MAPF = os.path.join(HX, "00_meta", "jiancha_map.json")
-ENTRY = os.path.join(HX, "README-HX.txt")
+META = os.path.join(ROOT, "00_meta", "meta.json")
+PII_WORDS = os.path.join(ROOT, "00_meta", "pii_words.json")
+MAPF = os.path.join(ROOT, "00_meta", "jiancha_map.json")
+ENTRY = os.path.join(ROOT, "README-HX.txt")
 ZH = os.path.join(HERE, "zhunze")
 
 # Compatibility shims
@@ -86,7 +86,7 @@ def load_pii_words():
 
 def scan_targets():
     files = []
-    for base, ext in ((ZH, ".json"), (os.path.join(HX, "00_meta"), ".json"),
+    for base, ext in ((ZH, ".json"), (os.path.join(ROOT, "00_meta"), ".json"),
                       (HERE, ".py"), (VIEW_DIR, ".txt"), (LEDGER_DIR, ".txt")):
         if os.path.isdir(base):
             files += [(base, f) for f in sorted(os.listdir(base))
@@ -137,7 +137,7 @@ def b3_root_flat():
                    "CONTRIBUTING.md", "LICENSE", "DCO", "CHANGELOG.md", "COMPLIANCE.md",
                    "OPEN_SOURCE_NOTICE.md", "SECURITY.md", "CODE_OF_CONDUCT.md", ".gitignore",
                    ".gitattributes", "RETURN_HERE.md"}
-    flat = [f for f in sorted(os.listdir(HX)) if os.path.isfile(os.path.join(HX, f))]
+    flat = [f for f in sorted(os.listdir(ROOT)) if os.path.isfile(os.path.join(ROOT, f))]
     bad = [f for f in flat if f not in _ROOT_ALLOW]
     return not bad, ("根下平铺 %d 件（白名单内 %d，越界 %d）：%s"
                      % (len(flat), len(flat) - len(bad), len(bad), str(bad[:5])))
@@ -145,12 +145,12 @@ core.register("B3", b3_root_flat, "工程域根下平铺文件 ≤ 1")
 
 # B4: 子目录名匹配格式（kernel/ 例外，但必须内含 bumao_core）
 def b4_subdir_names():
-    dirs = [f for f in sorted(os.listdir(HX))
-            if os.path.isdir(os.path.join(HX, f)) and not f.startswith(".")]
+    dirs = [f for f in sorted(os.listdir(ROOT))
+            if os.path.isdir(os.path.join(ROOT, f)) and not f.startswith(".")]
     _DIR_ALLOW = {"kernel"}
     baddir = [x for x in dirs if not re.match(r"^\d{2}_[a-z]+$", x) and x not in _DIR_ALLOW]
     if "kernel" in dirs:
-        kc = os.path.join(HX, "kernel", "bumao_core")
+        kc = os.path.join(ROOT, "kernel", "bumao_core")
         if not (os.path.isdir(kc) and os.listdir(kc)):
             return False, "kernel/ 存在但缺少 bumao_core（内置内核不完整）"
     return not baddir, "bad dirs: %s" % str(baddir[:3])
@@ -302,9 +302,9 @@ core.register("B12", b12_cz_fields, "差错台账四列齐全且无残缺行")
 # B14: 层目录与 meta.layers 登记一致
 def b14_layer_dirs():
     lay = [d.get("dir") for d in R.load_meta().get("layers", [])]
-    missdir = [d for d in lay if not os.path.isdir(os.path.join(HX, d))]
-    realdir = sorted(f for f in os.listdir(HX)
-                     if os.path.isdir(os.path.join(HX, f)) and re.match(r"^\d{2}_[a-z]+$", f))
+    missdir = [d for d in lay if not os.path.isdir(os.path.join(ROOT, d))]
+    realdir = sorted(f for f in os.listdir(ROOT)
+                     if os.path.isdir(os.path.join(ROOT, f)) and re.match(r"^\d{2}_[a-z]+$", f))
     outdir = [d for d in realdir if d not in lay]
     return not missdir and not outdir, str(missdir + outdir[:3])
 core.register("B14", b14_layer_dirs, "层目录与 meta.layers 登记一致")

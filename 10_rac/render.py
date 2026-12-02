@@ -27,10 +27,10 @@
 import os, io, re, sys, json, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-HX = os.path.dirname(HERE)
-META = os.path.join(HX, "00_meta", "meta.json")
+ROOT = os.path.dirname(HERE)
+META = os.path.join(ROOT, "00_meta", "meta.json")
 ZH = os.path.join(HERE, "zhunze")
-VIEW = os.path.join(HX, "20_view")
+VIEW = os.path.join(ROOT, "20_view")
 
 
 def rd(p):
