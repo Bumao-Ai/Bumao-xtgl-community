@@ -28,6 +28,14 @@ Status: maintenance pause
 ![Console overview](20_view/screens/console-overview.png)
 *Real console on a single-repo clone: metadata and the gate entry point. The gate-state panel reads sibling editions, so it shows "data unavailable" when only this repo is cloned — a known layout limitation, not a mock. No mock data.*
 
+## Current version v0.37 — what this release brings
+
+- **59 rules / 44 checks / local web console**.
+- Full edition: inspectable rule set + gate set + local console; one verifiable ALL PASS / FAIL per run.
+- One aligned number: in-app meta version equals the release tag with a `v` prefix.
+- Desensitized public template; local-first, no cloud dependency.
+- Verified 2026-12-02: three-end `check --strict` all green (44 / 28 / 85).
+
 ## Quick start (30 seconds)
 
 ```bash
@@ -71,13 +79,9 @@ python serve.py            # prints the real local address
 
 快速开始沿用上方命令块。`59 条规则 / 44 道检查` 是两个维度：规则条数指 15 章里的条款总数，检查项数指闸门总数；一条规则可能被多道闸门覆盖，一道闸门也可能横跨多条规则。每条结论挂到证据锚点；本期不新增票链面板。
 
-## Roadmap (0.2 — live in the maintainer's edition; not shipped here)
+## Roadmap (historical note)
 
-1. **Pre-execution constraint** — state the intent before acting; the kernel rules first. *Replayed on all three live editions on 2026-11-09: no order → reject, expired order → reject, out-of-scope target → reject, compliant order → pass (5/5 cases per edition). The supervisor is not bundled with this repository, so package behaviour stays `off`.*
-2. **Mid-execution supervision** — check while the work runs, not once at the end. *Replayed on 2026-11-09: action-level records (`op_id` / target / result), plus a real mid-sequence halt — an out-of-order change made while the sequence runs interrupts the next action with an `EXTERNAL_DRIFT` evidence bundle (`halt.json` / `diff.txt` / ledger snapshot / `manifest.sha256`), and work resumes only after recover plus a human approval. Bypassing the entry is recorded as post-hoc searchable only, never counted as covered. That drill round (2026-11-09) re-ran community and minimal; personal kept its earlier same-day drill evidence. On 2026-12-02 the three-end `check --strict` was re-run all green (community 44 / minimal 28 / personal 85), personal included; the 0.2 drill itself was not re-run on 2026-12-02.*
-3. **Post-hoc audit** — link operation, basis, result and exception into one traceable chain. *One command exports the full chain from any `op_id` on all three live editions (2026-11-09); `rule_id` / `run_id` / `error_code` sit on the ticket face.*
-
-Status: **landed in the maintainer's live edition** — all three 0.2 items were replayed on the three live editions on 2026-11-09, including this edition in its live tree. This repository is a desensitized template: the supervisor is not bundled, `BUMO_JIANCHA_MODE` stays `off`, and nothing here claims the items ran inside this package.
+The 0.2 trio (pre-constraint / mid-supervision / post-audit) landed in the maintainer's live edition on 2026-11-09 (historical evidence; personal was not re-run that day). This repo is a desensitized template and does not ship the supervisor (`BUMO_JIANCHA_MODE=off`). On 2026-12-02 the three-end `check --strict` re-run was all green (community 44 / minimal 28 / personal 85). Current-version capabilities are described in "Current version" above.
 
 ## Architecture
 
@@ -161,6 +165,14 @@ Copyright 2026 Bumao
 ![控制台总览](20_view/screens/console-overview.png)
 *单仓克隆下的真实控制台：元信息与闸门入口。闸门状态面板会读取同级其他端，所以只克隆本仓时显示「数据不可用」——这是已知的布局限制，不是模拟数据。*
 
+## 当前版本 v0.37 — 本版带来什么
+
+- **59 条规则／44 项检查／本地 web 控制台**。
+- 完整版：可 inspect 的规则集＋闸门集＋本地控制台；每次运行一个可核验的 ALL PASS／FAIL 结论。
+- 一格一号：应用内 meta 版本与发布 tag 加 `v` 前缀后同一号。
+- 脱敏公开模板；本地优先、不依赖云。
+- 2026-12-02 核验：三端 `check --strict` 全绿（44／28／85）。
+
 ## 快速开始（30 秒）
 
 ```bash
@@ -196,13 +208,9 @@ python serve.py            # 打印真实的本地地址
 
 `A10` 的通过条件是随包 `30_taizhang/shenpi_jilu.txt` 里有当日的授权条目；本版随附 0 条 2026-11-09 条目＋2 条 2026-12-02 条目。干净克隆上的**第一次**运行会带出 `B19`/`B22`，因为检查凭据（`30_taizhang/check_last.json`）是在那次运行末尾写入的；连跑两次 `check --strict` 即可，`v0.37` 处的第二次运行是 `0/44` 红。该凭据是运行时状态，不是提交文件；包内说明已写明这两步流程。
 
-## Roadmap（0.2 — 维护者活区已落地，本仓不随附）
+## Roadmap（历史注记）
 
-1. **执行前约束** — 动手前提交意图，由内核先判。*2026-11-09 在维护者活区三端复跑：无单→拒、过期单→拒、出界目标→拒、合规单→放行，每端 5/5 用例全过。随包不附监督执行器，本仓行为保持 `off`。*
-2. **执行中监管** — 过程中持续检查，而不是只在结束时判一次。*2026-11-09 复跑：动作级记录（`op_id`／目标／结果）＋真实的中途越界中断——序列还在跑时有人在单外改动，下一次动作前即以 `EXTERNAL_DRIFT` 中断并生成证据包（`halt.json`／`diff.txt`／账本快照／`manifest.sha256`），恢复须先 recover 再经人工批准 resume 才能继续。绕过入口只记为「仅事后可查」，不计入已覆盖。该轮（2026-11-09）在 community、minimal 活区复跑，personal 沿用当日早间演练留证。2026-12-02 三端 `check --strict` 复跑全绿（community 44／minimal 28／personal 85），personal 已纳入当日 check；0.2 演练本身本日未重跑。*
-3. **执行后审计** — 把操作、依据、结果、异常四者关联成一条可追溯链。*任一 `op_id` 一条命令导出完整链路（2026-12-02 三端 check 全绿复跑）；`rule_id`／`run_id`／`error_code` 落在票面。*
-
-状态：**维护者活区已落地** —— 2026-11-09 三项在维护者活区三端复跑（含本端活区）。本仓是脱敏模板，不随附监督执行器，`BUMO_JIANCHA_MODE` 保持 `off`；本节不声称这些在本仓跑过。
+0.2 三项（执行前约束／执行中监管／执行后审计）已于 2026-11-09 在维护者活区落地（历史留证，personal 当日未重跑）。本仓为脱敏模板，不随附监督执行器（`BUMO_JIANCHA_MODE=off`）。2026-12-02 三端 `check --strict` 复跑全绿（community 44／minimal 28／personal 85）。当前版本能力见上文「当前版本」。
 
 ## 架构
 
